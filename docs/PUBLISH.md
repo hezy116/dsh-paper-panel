@@ -30,14 +30,13 @@ npm publish dist/dsh-paper-panel-latex-0.2.0.tgz
 
 ## 2. GitHub 仓库
 
-本地已经 `git init`、提交并打上 `v0.4.0` tag，远端已指向 <https://github.com/hezy116/dsh-paper-panel>。首次推送：
+已完成：代码、`v0.4.0` tag 和 Release 都在 <https://github.com/hezy116/dsh-paper-panel>。
+推送 tag 触发的 `.github/workflows/release.yml` 已跑绿，两个 `.tgz` 挂在 Release 上：
 
-```powershell
-git push -u origin main
-git push origin v0.4.0
-```
+- <https://github.com/hezy116/dsh-paper-panel/releases/download/v0.4.0/dsh-paper-panel-0.4.0.tgz>
+- <https://github.com/hezy116/dsh-paper-panel/releases/download/v0.4.0/dsh-paper-panel-latex-0.2.0.tgz>
 
-推送 tag 会触发 `.github/workflows/release.yml`：它构建、校验、打出两个 tarball 并挂到 Release 上。
+以后发新版本：改版本号、提交、`git tag vX.Y.Z`、`git push origin vX.Y.Z`。
 
 如果想让 CI 顺带发 npm，在仓库 Secrets 里加 `NPM_TOKEN`（npm 网站 → Access Tokens → Granular token，勾选 publish）；不配就只出 Release 附件，npm 仍需手动发。
 

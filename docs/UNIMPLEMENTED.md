@@ -70,12 +70,12 @@
 
 | # | 项目 | 状态 |
 |---|---|---|
-| D1 | `package.json` 的 `repository` / `homepage` | 待填（拿到 GitHub 仓库地址后补） |
-| D2 | GitHub 仓库、`v0.4.0` tag | 本地已 `git init` + 提交（`main`）；远程仓库待建、push 待做 |
-| D3 | npm 发布 | `dist/` 已生成两个 tarball；`npm publish` 需要 npm 登录（见 `docs/PUBLISH.md`） |
+| D1 | `package.json` 的 `repository` / `homepage` | 已完成：两个包都指向 `hezy116/dsh-paper-panel` |
+| D2 | GitHub 仓库、`v0.4.0` tag、Release | 已完成：<https://github.com/hezy116/dsh-paper-panel>，tag 推送后 release workflow 成功，两个 `.tgz` 已挂到 Release |
+| D3 | npm 发布 | **待 npm 登录**；`dist/` 与 Release 里的 tarball 可直接用，`npm publish` 只差账号 |
 | D4 | README 面板截图 | 已完成：`docs/screenshot.png` |
-| D5 | CI / release workflow 在 GitHub 上真正跑一次 | 未跑过（本地脚本已绿） |
-| D6 | `awesome-dsh-plugin` 市场条目 PR | 步骤已写在 `docs/PUBLISH.md`；需要 GitHub 账号提 PR |
+| D5 | CI / release workflow 在 GitHub 上真正跑过 | 已完成：main 的 CI 绿；tag 触发的 release 绿 |
+| D6 | `awesome-dsh-plugin` 市场条目 PR | 待提交（仓库需满 1 天 + 加 `dsh-plugin` topic）；草稿在 `docs/MARKET-ENTRY.md` |
 | D7 | 包名迁移 | 已完成：`dsh-paper-panel` / `dsh-paper-panel-latex` |
 
 ---
