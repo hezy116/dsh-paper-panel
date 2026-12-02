@@ -45,14 +45,27 @@ git push --tags
 
 ## 3. 上架 dshmarket（插件市场）
 
-市场不接收"上传"，它读的是策展列表：
+市场不接收"上传"，它读的是策展列表 `awesome-dsh-plugin`。投稿方式是**加一个 YAML 文件**：
 
 1. Fork <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin>；
-2. 在列表里加一条：插件名、一句话描述、仓库 URL、npm 包名（或 Release tarball 链接）、分类；
-3. 提 PR。合并后 dshmarket 的 Discover 会自动出现（它和 dshmarket.com、awesome-dsh-plugin.com 共用这份目录）；
-4. 安装只允许列表里列出的源，所以这一步是必须的。
+2. 新建 `data/plugins/<owner>__dsh-paper-panel.yml`（文件名必须与 `url` 推出的 slug 一致）：
 
-**只用 GitHub、不发 npm**：把 Release 里的 `dsh-paper-panel-0.4.0.tgz` 链接作为安装源填进 PR 条目即可，代价是用户不能 `dsh plugin add` 自动更新。
+   ```yaml
+   url: https://github.com/<你的用户名>/dsh-paper-panel
+   name: <你的用户名>/dsh-paper-panel
+   category: ui
+   description:
+     en: A three-column paper reader for DeepSeek Harness with a PDF text layer, full-text search, per-paper chat with copy/export, page-marked notes, and an optional LaTeX-recompiled Chinese edition.
+     zh: DeepSeek Harness 的三栏论文阅读器：PDF 文本层、全文检索、按论文的对话（可复制/导出）、按页笔记，以及可选的 LaTeX 重编译中文版。
+   ```
+
+3. 提 PR（一个 PR 最多 3 条）。合并后 dshmarket 的 Discover 会自动出现，它和 dshmarket.com、awesome-dsh-plugin.com 共用这份目录。
+
+硬性条件（CI 直接检查）：仓库声明了 `dsh.bundle`（已有）、**仓库创建满 1 天**、仓库加了 `dsh-plugin` topic、YAML 文件名与内容格式正确。所以 GitHub 仓库建好后，最早第二天再提 PR。
+
+**只用 GitHub、不发 npm**：条目照常收录，安装走仓库源码；如果仓库无法从源码安装，需要把 tarball 挂到 Release 并在条目里写 `tarball:`。我们要发 npm，所以不需要。
+
+投稿内容的完整草稿在 [`MARKET-ENTRY.md`](MARKET-ENTRY.md)。
 
 ## 4. 发布前最后一分钟
 
