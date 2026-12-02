@@ -107,6 +107,7 @@ node scripts/host-smoke.mjs      # routes, library, Range, path escape, no-exten
 node scripts/models-smoke.mjs    # model profiles + /chat routing
 node scripts/search-smoke.mjs    # full-text search
 node scripts/folders-smoke.mjs   # categories, move + notes edit, home-relative label
+node scripts/perf-smoke.mjs      # 120-page extraction/search and a 400-paper library scan
 node scripts/capability-smoke.mjs        # trial compile gate + refusal reasons (needs TeX)
 node scripts/compile-failure-smoke.mjs   # uncompilable source is reported, not attempted
 node scripts/source-translate-smoke.mjs  # full pipeline: source → Chinese → PDF (needs TeX)

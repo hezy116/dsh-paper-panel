@@ -86,6 +86,7 @@ node scripts/trash-smoke.mjs       # delete -> trash manifest -> restore (collis
 node scripts/folders-smoke.mjs     # 分类文件夹/移动/笔记编辑/删除/短路径标签
 node scripts/text-smoke.mjs
 node scripts/library-smoke.mjs
+node scripts/perf-smoke.mjs         # 120 页 PDF 抽取/检索 + 400 篇库扫描耗时
 ```
 
 浏览器验证（Playwright 驱动真实 DSH Web UI，需要单独起一个 `dsh web` 测试实例）：
