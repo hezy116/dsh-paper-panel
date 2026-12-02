@@ -4,6 +4,15 @@
   "description": "Chinese edition for the DSH paper reader: translates a paper's LaTeX source and recompiles it with XeLaTeX.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hezy116/dsh-paper-panel.git",
+    "directory": "latex"
+  },
+  "homepage": "https://github.com/hezy116/dsh-paper-panel#readme",
+  "bugs": {
+    "url": "https://github.com/hezy116/dsh-paper-panel/issues"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh",

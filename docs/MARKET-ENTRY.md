@@ -2,19 +2,19 @@
 
 dshmarket 读的是策展列表 `awesome-dsh-plugin/awesome-dsh-plugin`。投稿方式是**加一个 YAML 文件**（不是改 README，README 由脚本生成）：
 
-- 路径：`data/plugins/<owner>__<repo>.yml`
-- 文件名必须与 `url` 推出的 slug 一致（例如 `owner__dsh-paper-panel.yml`）
+- 路径：`data/plugins/hezy116__dsh-paper-panel.yml`
+- 文件名必须与 `url` 推出的 slug 一致（仓库是 `hezy116/dsh-paper-panel`）
 - 一个 PR 最多 3 条；CI 会检查 `dsh.bundle`、仓库年龄（≥1 天）、格式、`dsh-plugin` topic
 
 ## 条目内容
 
-把 `<YOUR-GITHUB>` 换成你的用户名，仓库名用 `dsh-paper-panel`：
+仓库已定：<https://github.com/hezy116/dsh-paper-panel>。
 
 ```yaml
-url: https://github.com/<YOUR-GITHUB>/dsh-paper-panel
-name: <YOUR-GITHUB>/dsh-paper-panel
+url: https://github.com/hezy116/dsh-paper-panel
+name: hezy116/dsh-paper-panel
 category: ui
-icon: https://raw.githubusercontent.com/<YOUR-GITHUB>/dsh-paper-panel/main/assets/icon-180.png
+icon: https://raw.githubusercontent.com/hezy116/dsh-paper-panel/main/assets/icon-180.png
 description:
   en: A three-column paper reader for DeepSeek Harness with a PDF text layer, full-text search, per-paper chat with copy/export, page-marked notes, and an optional LaTeX-recompiled Chinese edition.
   zh: DeepSeek Harness 的三栏论文阅读器：PDF 文本层、全文检索、按论文的对话（可复制/导出）、按页笔记，以及可选的 LaTeX 重编译中文版。
@@ -42,4 +42,4 @@ description:
 
 标题：`Add dsh-paper-panel`
 
-正文一句话说明它做什么、附仓库地址与截图；只加 `data/plugins/<owner>__dsh-paper-panel.yml` 一个文件。
+正文一句话说明它做什么、附仓库地址与截图；只加 `data/plugins/hezy116__dsh-paper-panel.yml` 一个文件。

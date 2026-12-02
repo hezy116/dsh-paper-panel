@@ -30,13 +30,11 @@ npm publish dist/dsh-paper-panel-latex-0.2.0.tgz
 
 ## 2. GitHub 仓库
 
-本地已经 `git init` 并提交好了（分支 `main`）。在 GitHub 上新建一个**空**仓库（不要勾选 README），然后：
+本地已经 `git init`、提交并打上 `v0.4.0` tag，远端已指向 <https://github.com/hezy116/dsh-paper-panel>。首次推送：
 
 ```powershell
-git remote add origin https://github.com/<你的用户名>/dsh-paper-panel.git
 git push -u origin main
-git tag v0.4.0
-git push --tags
+git push origin v0.4.0
 ```
 
 推送 tag 会触发 `.github/workflows/release.yml`：它构建、校验、打出两个 tarball 并挂到 Release 上。
