@@ -107,6 +107,20 @@ while (capability.status === 'probing' && Date.now() < probeDeadline) {
 assert.equal(capability.status, 'ready', `capability must be ready: ${JSON.stringify(capability)}`)
 console.log(`capability: ${capability.status} (${capability.code})`)
 
+// The panel's own typography overrides must reach the compiler: a non-default
+// leading and emboldening amount are set through /settings and asserted in the
+// rewritten preamble below.
+const savedFont = await web.resource(
+  new Request('http://127.0.0.1:1/paper-reader/settings', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ font: { family: '', bold: '', boldFactor: 3, linespread: 1.35 } }),
+  }),
+)
+const savedFontBody = await savedFont.json()
+assert.equal(savedFontBody.ok, true)
+assert.equal(savedFontBody.settings.font.boldFactor, 3)
+
 const started = await call(`/translate?path=${encodeURIComponent(paper)}`)
 assert.equal(started.status, 200, `translate must accept the paper: ${started.status}`)
 const startBody = await started.json()
@@ -146,6 +160,8 @@ assert.ok(intro.includes('\\includegraphics'), 'figure commands must survive tra
 const main = await fsp.readFile(path.join(work, 'main.tex'), 'utf8')
 assert.ok(main.includes('ctex'), 'the CJK preamble must be injected')
 assert.ok(main.includes('\\setCJKmainfont{SimSun}'), 'the body font must be Song')
+assert.ok(main.includes('linespread=1.35'), 'the panel leading must reach the ctex options')
+assert.ok(main.includes('AutoFakeBold=3'), 'the panel emboldening amount must reach the font options')
 
 console.log(`metadata: ${meta.units} units, ${meta.problems.length} problem(s)`)
 console.log('source intact: citations, figures and preamble ok')

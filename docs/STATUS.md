@@ -75,7 +75,7 @@ node scripts/models-smoke.mjs      # 模型配置：默认跟随 DSH、保存/�
 node scripts/search-smoke.mjs      # 全文搜索：命中/片段/每页 1 处/短查询不扫库
 node scripts/capability-smoke.mjs  # 能否翻译：试编译 probing→ready / no-arxiv / compile-failed，409 拒绝（需 TeX + 已缓存源码）
 node scripts/compile-failure-smoke.mjs # 源码本身编译失败 -> 记录原因 -> capability 拦下并允许重试（需 TeX）
-node scripts/source-translate-smoke.mjs # 试编译 -> 翻译 -> xelatex -> 约 17 页中文 PDF（需 TeX）
+node scripts/source-translate-smoke.mjs # 试编译 -> 翻译 -> 带字体覆盖的 xelatex -> 约 17–18 页中文 PDF（需 TeX）
 node scripts/arxiv-lookup-smoke.mjs      # 无元数据时按标题查 arXiv 编号（需联网）
 node scripts/tex-smoke.mjs ".paper-reader/source/2512.01643/files" # TeX 扫描无损往返
 node scripts/pipeline-smoke.mjs <库目录> 2512.01643 # 假模型跑通整条源码链路
