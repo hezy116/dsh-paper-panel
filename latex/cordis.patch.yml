@@ -1,0 +1,12 @@
+# Bundle patch for the optional Chinese-edition backend. The core paper reader
+# routes to this row's `paperReaderTranslation` service when it is installed.
+- insert:
+    - id: paper-reader-latex
+      name: dsh-paper-panel-latex
+      config:
+        # Absolute path to xelatex when TeX is not on PATH and not in a standard
+        # MiKTeX/TeX Live location (detected automatically otherwise).
+        # texPath: 'C:\Users\me\AppData\Local\Programs\MiKTeX\miktex\bin\x64\xelatex.exe'
+        # CJK body font family for the compiled edition (default SimSun, the
+        # Song typeface); bold/italic variants are only added for SimSun.
+        # cjkFont: SimSun

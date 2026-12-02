@@ -1,0 +1,21 @@
+# Bundle patch: one Host row for the core paper reader. Its `dsh.client`
+# declaration in package.json makes the Web app load `./client` as the browser
+# half of the same plugin.
+#
+# The Chinese edition is a separate optional bundle (`dsh-paper-panel-latex`):
+# it needs a local LaTeX installation, so it is installed only by users who want
+# it. When it is absent the panel explains that instead of failing.
+- insert:
+    - id: paper-reader
+      name: dsh-paper-panel
+      # `libraryDir` is deliberately unset in the published package: the default
+      # is <home>/Documents/DSH Papers, and the panel's settings dialog stores a
+      # different folder in ~/.paper-reader/config.json. A row override still
+      # wins, e.g. in your own profile patch:
+      #   - id: paper-reader
+      #     config:
+      #       libraryDir: 'D:\Papers'
+      #
+      # Optional model override; empty follows the reader's model picker and
+      # then the DSH default selection. Same idea for provider/model.
+      config: {}

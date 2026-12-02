@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Paper reader",
+    "description": "Import PDFs, arXiv papers, or links into a local paper library and read them beside a chat panel that can see the full text and any selected passage. The Chinese edition is an optional extension (dsh-paper-panel-latex) requiring a local LaTeX installation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

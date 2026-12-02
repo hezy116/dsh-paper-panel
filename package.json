@@ -1,0 +1,63 @@
+{
+  "name": "dsh-paper-panel",
+  "version": "0.4.0",
+  "description": "Paper reading panel for DeepSeek Harness: import PDFs, read them with a text layer, ask questions about the paper. The Chinese edition is an optional companion bundle.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "src/host",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@esbuild/win32-x64": "0.25.12",
+    "esbuild": "^0.25.0",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.65.2"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.0",
+    "katex": "^0.19.1",
+    "marked": "^18.3.0",
+    "pdfjs-dist": "3.11.174"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "paper",
+    "pdf",
+    "reader",
+    "arxiv",
+    "chat"
+  ]
+}

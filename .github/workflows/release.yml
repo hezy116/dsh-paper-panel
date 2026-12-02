@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Build and verify
+        run: |
+          npm run build
+          node scripts/package-check.mjs
+          node scripts/smoke.mjs
+      - name: Pack both bundles
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
+          npm pack --pack-destination dist ./latex
+      - name: Publish to npm (when NPM_TOKEN is configured)
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "NPM_TOKEN is not configured; skipping npm publish"
+            exit 0
+          fi
+          echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > .npmrc
+          npm publish dist/dsh-paper-reader-*.tgz --access public
+          npm publish dist/dsh-paper-reader-latex-*.tgz --access public
+      - name: Attach tarballs to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tgz
+          generate_release_notes: true

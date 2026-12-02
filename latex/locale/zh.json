@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "论文阅读 · 中文版编译（可选）",
+    "description": "论文阅读的可选扩展：把论文的 LaTeX 源码翻译成中文并用 XeLaTeX 重新编译，保留原版排版、公式与引用。需要本机 MiKTeX 或 TeX Live（含 ctex）与宋体；缺环境时会在阅读器里说明具体原因。",
+    "detail": "docs/DETAIL.md"
+  }
+}

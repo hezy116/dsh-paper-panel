@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+build/
+.paper-reader/
+.tools/
+*.log
+.DS_Store
+Thumbs.db

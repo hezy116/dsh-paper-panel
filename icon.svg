@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Paper reading">
+  <path d="M8 4.5h11.2L25.5 11v16.5H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 4.8V11.2h6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 16h9M12 20h9M12 24h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

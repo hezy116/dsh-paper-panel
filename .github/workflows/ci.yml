@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Build the client bundle
+        run: npm run build
+      - name: Package and metadata checks
+        run: node scripts/package-check.mjs
+      - name: Client registration
+        run: node scripts/smoke.mjs
+      # The PDF-dependent suites (host, library, settings, trash, search, models,
+      # chat streaming) need a sample PDF in the workspace and are run locally:
+      # see docs/STATUS.md for the full command list.
+      - name: Pure-Node unit checks
+        run: node scripts/chat-context-smoke.mjs
+
+  # The translation bundle needs a real TeX installation and a cached arXiv
+  # source; that is an end-to-end job, not part of every push.
+  latex:
+    runs-on: windows-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Compile checks (skipped without TeX)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command xelatex -ErrorAction SilentlyContinue)) {
+            Write-Host 'xelatex not installed; skipping the LaTeX checks'
+            exit 0
+          }
+          node scripts/capability-smoke.mjs
+          node scripts/compile-failure-smoke.mjs

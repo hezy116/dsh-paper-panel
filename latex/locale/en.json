@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Paper reader · Chinese edition (optional)",
+    "description": "Optional extension for the paper reader: translate a paper's LaTeX source and recompile it with XeLaTeX, keeping the original layout, formulas and citations. Requires MiKTeX or TeX Live with ctex on this machine; when it is missing the reader explains exactly which check failed.",
+    "detail": "docs/DETAIL.md"
+  }
+}

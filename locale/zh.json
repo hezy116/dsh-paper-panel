@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "论文阅读",
+    "description": "把本地 PDF、arXiv 论文或链接导入本地论文库，在阅读器旁与能读取全文和选中段落的对话面板一起研读。中文版翻译是可选扩展（dsh-paper-panel-latex），需要本机 LaTeX。",
+    "detail": "docs/DETAIL.md"
+  }
+}
