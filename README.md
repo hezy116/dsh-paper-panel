@@ -132,7 +132,9 @@ local-directory install works without a build step.
    attaches the tarballs to the GitHub release. Set an `NPM_TOKEN` secret to also
    publish both packages to npm.
 4. Users then install from npm, from a release tarball, or by cloning the repo
-   (see `docs/INSTALL.md`).
+   (see `docs/INSTALL.md`). The exact publishing steps — npm login, the GitHub
+   tag, and the `awesome-dsh-plugin` listing the market reads — are in
+   `docs/PUBLISH.md`.
 
 CI (`.github/workflows/ci.yml`) builds the client bundle, runs the package
 checks and the pure-Node tests on every push, and runs the LaTeX end-to-end
