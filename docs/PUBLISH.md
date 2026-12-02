@@ -17,12 +17,24 @@
 
 ## 1. 发布到 npm（需要你的账号，一次）
 
+先重新打包（`dist/` 不进 git，旧的包可能缺少最新元数据）：
+
+```powershell
+npm run build
+npm pack --pack-destination dist
+npm pack --pack-destination dist ./latex
+```
+
+然后发布：
+
 ```powershell
 npm login          # 浏览器里登录，然后回车回到终端
 npm whoami         # 确认登录的是你
-npm publish dist/dsh-paper-panel-0.4.0.tgz
-npm publish dist/dsh-paper-panel-latex-0.2.0.tgz
+npm publish ./dist/dsh-paper-panel-0.4.0.tgz
+npm publish ./dist/dsh-paper-panel-latex-0.2.0.tgz
 ```
+
+路径前的 `./` 不能省：少了它 npm 会把 `dist/...` 当成 git 包去解析。
 
 如果 `dsh-paper-panel` 已被别人占用，`npm publish` 会拒绝；那就换一个名字（改 `package.json` 的 `name` 后重新 `npm pack`）。
 
