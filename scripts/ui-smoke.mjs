@@ -22,6 +22,14 @@ import { chromium } from 'playwright-core'
 const url = process.env.DSH_WEB_URL ?? ''
 if (url === '') throw new Error('set DSH_WEB_URL to the tokenised URL printed by dsh web')
 
+// A repeated run must start from "never opened the panel": the first-run prompt
+// only appears while the profile has no answer, so clear the isolated home's
+// answer file when DSH_UI_HOME points at it.
+const isolatedHome = process.env.DSH_UI_HOME ?? ''
+if (isolatedHome !== '') {
+  await fsp.rm(path.join(isolatedHome, '.paper-reader', 'config.json'), { force: true })
+}
+
 const executablePath =
   process.env.DSH_BROWSER ??
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
@@ -29,12 +37,30 @@ const executablePath =
 const shots = path.resolve('.tools')
 await fsp.mkdir(shots, { recursive: true })
 
-const browser = await chromium.launch({ executablePath, headless: process.env.DSH_UI_HEADFUL !== '1' })
+const launch = async () => {
+  // Edge occasionally refuses the first headless launch on Windows ("DevTools
+  // remote debugging requires a non-default data directory"); a retry with a
+  // fresh temporary profile succeeds.
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await chromium.launch({ executablePath, headless: process.env.DSH_UI_HEADFUL !== '1' })
+    } catch (error) {
+      if (attempt >= 3) throw error
+      await new Promise((resolve) => setTimeout(resolve, 1500))
+    }
+  }
+}
+const browser = await launch()
 const page = await browser.newPage({ viewport: { width: 1600, height: 980 } })
 const consoleErrors = []
 page.on('pageerror', (error) => consoleErrors.push(String(error)))
 page.on('console', (message) => {
-  if (message.type() === 'error') consoleErrors.push(message.text())
+  if (message.type() !== 'error') return
+  const text = message.text()
+  // The Host registers its routes while the page is already loading, and the
+  // panel retries; Chromium logs every failed fetch. Only script errors count.
+  if (/Failed to load resource|net::ERR_/.test(text)) return
+  consoleErrors.push(text)
 })
 
 const shot = async (name) => {
@@ -43,7 +69,7 @@ const shot = async (name) => {
 
 try {
   await page.goto(url, { waitUntil: 'domcontentloaded' })
-  await page.waitForTimeout(2500)
+  await page.waitForTimeout(4000)
   await shot('01-home')
 
   // The preview build shows a notice on first launch; dismiss it if present.
@@ -57,9 +83,15 @@ try {
   await page.waitForTimeout(1200)
   await shot('02-panel')
 
-  // First run: the prompt asks where the library lives.
+  // First run: the prompt asks where the library lives. The Host reads that
+  // answer once at boot, so clearing it (DSH_UI_HOME) only helps after the test
+  // instance restarts; say so instead of failing an opaque count assertion.
   const welcome = page.locator('.pr-modal', { hasText: '欢迎使用论文阅读' })
-  assert.equal(await welcome.count(), 1, 'the first-run prompt appears on a fresh profile')
+  if ((await welcome.count()) === 0) {
+    throw new Error(
+      'first-run prompt missing: restart the test instance after clearing <DSH_UI_HOME>/.paper-reader/config.json',
+    )
+  }
   await welcome.getByRole('button', { name: '使用默认目录' }).click()
   await page.waitForTimeout(1500)
   assert.equal(await page.locator('.pr-modal').count(), 0, 'answering closes the prompt')

@@ -95,7 +95,10 @@ node scripts/perf-smoke.mjs         # 120 页 PDF 抽取/检索 + 400 篇库扫�
 # 一次性：建测试 profile 并装当前目录（pnpm 由 DSH 运行时提供）
 #   dsh plugin --profile paneltest add file:<仓库路径>
 #   dsh --profile paneltest --no-open --port 52210        # 记住打印出的 ?token=…
+# 每轮重跑前先删掉隔离 home 里的首启答案，否则弹窗不会出现：
+#   Remove-Item <测试 home>\.paper-reader\config.json
 $env:DSH_WEB_URL='http://127.0.0.1:52210/?token=…'
+$env:DSH_UI_HOME='<测试 home>'      # 脚本会清掉该 home 的 config，供下一次启动使用
 node scripts/ui-smoke.mjs
 ```
 
