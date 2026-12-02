@@ -15,9 +15,11 @@
 - `dist/dsh-paper-panel-0.4.0.tgz`
 - `dist/dsh-paper-panel-latex-0.2.0.tgz`
 
-## 1. 发布到 npm（需要你的账号，一次）
+## 1. 发布到 npm（已完成）
 
-先重新打包（`dist/` 不进 git，旧的包可能缺少最新元数据）：
+`dsh-paper-panel@0.4.0` 与 `dsh-paper-panel-latex@0.2.0` 已发布，`dist-tags.latest` 均指向这两个版本，tarball 可下载，国内镜像也已同步；在干净 profile 里 `dsh plugin add dsh-paper-panel` 验证过安装与组合。
+
+重新打包（`dist/` 不进 git，旧的包可能缺少最新元数据）：
 
 ```powershell
 npm run build
@@ -25,16 +27,15 @@ npm pack --pack-destination dist
 npm pack --pack-destination dist ./latex
 ```
 
-然后发布：
+发布（账号开了 2FA，必须用勾选 Bypass 2FA 的 granular token）：
 
 ```powershell
-npm login          # 浏览器里登录，然后回车回到终端
-npm whoami         # 确认登录的是你
-npm publish ./dist/dsh-paper-panel-0.4.0.tgz
-npm publish ./dist/dsh-paper-panel-latex-0.2.0.tgz
+$env:NPM_TOKEN = 'npm_…'
+npm publish ./dist/dsh-paper-panel-0.4.0.tgz --//registry.npmjs.org/:_authToken=$env:NPM_TOKEN
+npm publish ./dist/dsh-paper-panel-latex-0.2.0.tgz --//registry.npmjs.org/:_authToken=$env:NPM_TOKEN
 ```
 
-路径前的 `./` 不能省：少了它 npm 会把 `dist/...` 当成 git 包去解析。
+路径前的 `./` 不能省：少了它 npm 会把 `dist/...` 当成 git 包去解析。新包名第一次发布后 registry 可能只显示 `0.0.0-stage` 占位，等一两分钟或重发同一版本即可挂上真实版本。token 用完请到 npm 的 Access Tokens 页面删除（revoke）。
 
 如果 `dsh-paper-panel` 已被别人占用，`npm publish` 会拒绝；那就换一个名字（改 `package.json` 的 `name` 后重新 `npm pack`）。
 

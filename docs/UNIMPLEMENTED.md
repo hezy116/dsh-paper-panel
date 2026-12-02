@@ -72,7 +72,7 @@
 |---|---|---|
 | D1 | `package.json` 的 `repository` / `homepage` | 已完成：两个包都指向 `hezy116/dsh-paper-panel` |
 | D2 | GitHub 仓库、`v0.4.0` tag、Release | 已完成：<https://github.com/hezy116/dsh-paper-panel>，tag 推送后 release workflow 成功，两个 `.tgz` 已挂到 Release |
-| D3 | npm 发布 | **待 npm 登录**；`dist/` 与 Release 里的 tarball 可直接用，`npm publish` 只差账号 |
+| D3 | npm 发布 | 已完成：`dsh-paper-panel@0.4.0`、`dsh-paper-panel-latex@0.2.0` 已上线，干净 profile 里 `dsh plugin add dsh-paper-panel` 安装并组合成功 |
 | D4 | README 面板截图 | 已完成：`docs/screenshot.png` |
 | D5 | CI / release workflow 在 GitHub 上真正跑过 | 已完成：main 的 CI 绿；tag 触发的 release 绿 |
 | D6 | `awesome-dsh-plugin` 市场条目 PR | 待提交（仓库需满 1 天 + 加 `dsh-plugin` topic）；草稿在 `docs/MARKET-ENTRY.md` |
