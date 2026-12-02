@@ -14,10 +14,13 @@ dshmarket 读的是策展列表 `awesome-dsh-plugin/awesome-dsh-plugin`。投稿
 url: https://github.com/<YOUR-GITHUB>/dsh-paper-panel
 name: <YOUR-GITHUB>/dsh-paper-panel
 category: ui
+icon: https://raw.githubusercontent.com/<YOUR-GITHUB>/dsh-paper-panel/main/assets/icon-180.png
 description:
   en: A three-column paper reader for DeepSeek Harness with a PDF text layer, full-text search, per-paper chat with copy/export, page-marked notes, and an optional LaTeX-recompiled Chinese edition.
   zh: DeepSeek Harness 的三栏论文阅读器：PDF 文本层、全文检索、按论文的对话（可复制/导出）、按页笔记，以及可选的 LaTeX 重编译中文版。
 ```
+
+图标文件已经在仓库里：`assets/icon-180.png`（由 `icon.svg` 渲染成 180×180 的位图，市场只收 GitHub 托管的位图）。
 
 说明：
 

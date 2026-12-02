@@ -14,9 +14,18 @@ Adds a **论文阅读** entry to the left sidebar with a three-column panel:
 - **Reader** — the selected PDF rendered with pdf.js in one continuous vertical
   scroll (only pages near the viewport are rasterized), with fit-width and
   25–400% zoom (Ctrl+wheel zooms around the pointer), and a real selectable text
-  layer. When a Chinese edition exists, a `原文 / 中文` switch appears here.
+  layer. The header carries a page box: type a number and press Enter to jump.
+  When a Chinese edition exists, a `原文 / 中文` switch appears here.
 - **Chat / Notes** — questions answered from the paper's full text, plus notes
   saved from the current selection.
+
+## First run
+
+The first open against the default folder asks once where the library should
+live (keep the default, point at an existing folder, or decide later). The answer
+is stored as `onboarded` in `~/.paper-reader/config.json` next to the folder
+override, so the prompt never returns; answering does not move any file. The
+Host reports both through `/library` and accepts the answer on `POST /onboard`.
 
 ## Chat
 
@@ -25,7 +34,10 @@ plus retrieved passages for very long papers), the selected passage, the saved
 notes, and the earlier conversation as plain text. The answer streams back with
 reasoning (when the model produces it), answer text, token usage and a finish
 reason, so the panel can show the model's progress instead of a spinner. «停止»
-aborts the request; the finished turn is stored beside the library.
+aborts the request; the finished turn is stored beside the library. Every question
+and answer has a copy button, and the chat bar exports the conversation as
+Markdown or JSON (built in the browser, so an export never rewrites the stored
+history).
 
 ### Chat models
 
@@ -119,6 +131,22 @@ rewrite broke it". Exports are cached beside the library; `↻` next to
 `原文 / 中文` drops the paragraph cache and translates again.
 
 Compiler warnings are shown as a `⚠ n` chip next to `原文 / 中文`.
+
+### Typesetting overrides
+
+The ⚙ dialog also edits the Chinese edition's typography: body font, an optional
+bold face, the synthetic emboldening amount and the leading ratio. The values
+live in the library's `settings.json` beside the chat policy:
+
+```json
+"font": { "family": "", "bold": "", "boldFactor": 0, "linespread": 0 }
+```
+
+An empty string or zero means "leave the bundle's own row config alone", so the
+core never has to know what a good Song setting is. `/translate` forwards the
+filled values to the `paperReaderTranslation` service, and they win over the
+`latex` row for that run — retune without restarting anything, then press `重排`
+to recompile the existing translation with the new settings.
 
 Known cosmetic limitation: labels a document class hard-codes inside its own
 `.sty`/`.cls` (the CVPR template prints “Abstract” literally) stay English,

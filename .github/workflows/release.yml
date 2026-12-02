@@ -36,8 +36,10 @@ jobs:
             exit 0
           fi
           echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > .npmrc
-          npm publish dist/dsh-paper-reader-*.tgz --access public
-          npm publish dist/dsh-paper-reader-latex-*.tgz --access public
+          # The leading `./` keeps npm from reading the tarball path as a package
+          # spec (without it npm tries to resolve `dist/...` as a git source).
+          npm publish ./dist/dsh-paper-panel-*.tgz --access public
+          npm publish ./dist/dsh-paper-panel-latex-*.tgz --access public
       - name: Attach tarballs to the GitHub release
         uses: softprops/action-gh-release@v2
         with:

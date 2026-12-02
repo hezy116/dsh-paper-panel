@@ -25,7 +25,9 @@ jobs:
       # chat streaming) need a sample PDF in the workspace and are run locally:
       # see docs/STATUS.md for the full command list.
       - name: Pure-Node unit checks
-        run: node scripts/chat-context-smoke.mjs
+        run: |
+          node scripts/chat-context-smoke.mjs
+          node scripts/perf-smoke.mjs
 
   # The translation bundle needs a real TeX installation and a cached arXiv
   # source; that is an end-to-end job, not part of every push.
